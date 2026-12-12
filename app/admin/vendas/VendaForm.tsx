@@ -28,7 +28,6 @@ export default function VendaForm({ pecas, hoje }: { pecas: PecaOpcao[]; hoje: s
 
   const doGrupo = pecas.filter((p) => p.categoria === categoria);
   const escolhida = pecas.find((p) => p.id === pecaId);
-  const nomeCategoria = CATEGORIAS.find((c) => c.slug === categoria)?.nome ?? "";
 
   function escolherCategoria(slug: string) {
     setCategoria(slug);
