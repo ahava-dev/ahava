@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATEGORIAS, WHATS } from "@/lib/categorias";
 import { brl, buscarPeca } from "@/lib/pecas";
+import { avatarDaCategoria } from "@/lib/avatar";
 import Galeria from "./Galeria";
 
 type P = Promise<{ categoria: string; slug: string }>;
@@ -34,7 +35,7 @@ async function Conteudo({ params }: { params: P }) {
       </header>
 
       <div className="det">
-        <Galeria fotos={p.fotos} nome={p.nome} />
+        <Galeria fotos={p.fotos} nome={p.nome} avatar={avatarDaCategoria(cat.slug)} />
 
         <div className="det-info">
           <span className="cat-index">{cat.nome}</span>
