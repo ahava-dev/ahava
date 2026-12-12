@@ -1,19 +1,11 @@
 import ScrollThread from "./ScrollThread";
 import Closing from "./Closing";
 import Slogan from "./Slogan";
+import Link from "next/link";
+import { CATEGORIAS } from "@/lib/categorias";
 
 const INFINITY =
   "M485 425C540 360 600 300 685 300C775 300 810 360 810 425C810 490 775 550 685 550C600 550 540 490 485 425C430 360 370 300 285 300C195 300 160 360 160 425C160 490 195 550 285 550C370 550 430 490 485 425Z";
-
-const WHATS = "5511970882495";
-
-const CATEGORIAS = [
-  { slug: "bolsas", nome: "Bolsas", texto: "Feitas à mão, ponto por ponto, para acompanhar você." },
-  { slug: "tapetes", nome: "Tapetes", texto: "Trama firme, feita à mão, para o chão da sua casa." },
-  { slug: "passadeiras", nome: "Passadeiras", texto: "Longas, feitas à mão, para dar caminho ao ambiente." },
-  { slug: "sousplats", nome: "Sousplats", texto: "Para a mesa receber como merece, tudo feito à mão." },
-  { slug: "conjuntos", nome: "Conjuntos de tapetes", texto: "Peças que se completam, feitas para o mesmo ambiente." },
-];
 
 export default function Home() {
   return (
@@ -91,16 +83,9 @@ export default function Home() {
             <h2 className="cat-title">{c.nome}</h2>
             <span className="cat-rule" aria-hidden="true" />
             <p className="cat-text">{c.texto}</p>
-            <a
-              className="cat-link"
-              href={`https://wa.me/${WHATS}?text=${encodeURIComponent(
-                `Oi! Tenho interesse em ${c.nome.toLowerCase()} da Ahava.`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Pedir pelo WhatsApp
-            </a>
+            <Link className="cat-link" href={`/${c.slug}`}>
+              Ver peças
+            </Link>
           </div>
         </section>
       ))}
