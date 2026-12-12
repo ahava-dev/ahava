@@ -56,7 +56,7 @@ function postura(d: number, e: number, o: Postura): Record<string, V3> {
   };
 }
 
-const POSES: Pose[] = [
+export const POSES: Pose[] = [
   {
     id: "ombro",
     label: "No ombro",
